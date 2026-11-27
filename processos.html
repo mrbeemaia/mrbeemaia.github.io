@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão de processos · SmartIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2b7cd3;
+    --blue-strong:#1a7ad3;
+    --ink:#2b3742;
+    --ink-soft:#4d5966;
+    --muted:#78838f;
+    --line:#e8ebef;
+    --bg:#f8f9fb;
+    --green:#2fa66f;
+    --green-dot:#3cb878;
+    --amber:#cb8a1e;
+    --amber-dot:#f0a935;
+  }
+
+  *{box-sizing:border-box}
+  html{height:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  svg{display:block}
+  .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
+
+  /* ---------- topo ---------- */
+  .topbar{background:#fff}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand svg{width:19px;height:19px}
+  .brand span{font-size:15px;font-weight:600;letter-spacing:.2px;color:#26333d}
+  .topbar-actions{display:flex;align-items:center;gap:19px;color:#3f4b56}
+  .topbar-actions .icon{width:19px;height:19px;fill:currentColor;opacity:.88}
+  .avatar{width:26px;height:26px;border-radius:50%;background:#edf1f4;display:grid;place-items:center;color:#aab4be}
+  .avatar svg{width:16px;height:16px;fill:currentColor}
+
+  /* ---------- conteúdo ---------- */
+  main{flex:1 0 auto;padding-bottom:48px}
+
+  .page-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:36px}
+  .page-head h1{margin:0;font-size:27px;font-weight:600;letter-spacing:-.35px;color:#2b3843}
+  .search-link{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#4b5763}
+  .search-link svg{width:13px;height:13px;fill:currentColor}
+
+  .docs{margin-top:38px}
+  .docs-toggle{display:flex;align-items:center;width:100%;gap:9px;padding:0 0 20px}
+  .docs-toggle .label{font-size:13px;font-weight:500;color:#33404b}
+  .badge{min-width:17px;height:17px;padding:0 4px;border-radius:3px;background:var(--blue);color:#fff;font-size:10px;font-weight:600;display:inline-grid;place-items:center}
+  .docs-toggle .chev{margin-left:auto;color:#98a3ae;width:16px;height:16px;fill:currentColor}
+
+  .tabs{display:flex;gap:26px}
+  .tab{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#8f9aa5;padding-bottom:11px;border-bottom:2px solid transparent}
+  .tab.is-active{color:var(--blue);border-bottom-color:var(--blue)}
+
+  .section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:38px}
+  .section-head h2{margin:0;font-size:17px;font-weight:600;color:#2f3c47}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--blue-strong);color:#fff;font-size:12px;font-weight:600;border-radius:3px;padding:9px 14px;box-shadow:0 1px 2px rgba(16,64,111,.18)}
+  .btn svg{width:13px;height:13px;fill:#fff}
+
+  .subtabs{display:flex;gap:24px;margin-top:20px;border-bottom:1px solid var(--line)}
+  .subtab{font-size:11.5px;font-weight:500;color:#8f9aa5;padding:0 2px 10px;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .subtab.is-active{color:#4a5663;font-weight:600;border-bottom-color:#9aa5b1}
+
+  .table-wrap{margin-top:2px;overflow-x:auto}
+  table{width:100%;min-width:940px;border-collapse:collapse}
+  thead th{text-align:left;font-size:11.5px;font-weight:500;color:var(--muted);padding:12px 8px;white-space:nowrap}
+  tbody td{padding:9px 8px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-soft);vertical-align:middle}
+  td.date{font-size:11.5px;color:#5b6773;white-space:nowrap}
+  .sender{display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .person{width:22px;height:22px;border-radius:50%;background:#e9edf1;display:grid;place-items:center;flex:none;color:#b3bcc5}
+  .person svg{width:13px;height:13px;fill:currentColor}
+  .sender .name{font-size:10.5px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:#5b6672}
+  .status{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;white-space:nowrap}
+  .status .dot{width:6px;height:6px;border-radius:50%;flex:none}
+  .status.done{color:var(--green)}
+  .status.done .dot{background:var(--green-dot)}
+  .status.pending{color:var(--amber)}
+  .status.pending .dot{background:var(--amber-dot)}
+  td.type{color:#5b6773}
+  td.trim{max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:#7d8894}
+  td.actions{width:40px;text-align:right;color:#8b96a2}
+  td.actions svg{width:14px;height:14px;fill:currentColor;display:inline-block}
+
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:16px;font-size:11.5px;color:#7d8894}
+  .pager .left{display:flex;align-items:center;gap:12px}
+  .pager select{font:inherit;font-size:11.5px;color:#5b6773;border:0;background:transparent;padding:2px 0;cursor:pointer}
+  .pager .right{display:flex;align-items:center;gap:24px;padding-right:44px}
+  .pager .right .count{color:#5b6773}
+
+  footer{border-top:1px solid var(--line);background:var(--bg)}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px;font-size:11px;color:#98a2ac}
+  footer .left{display:flex;align-items:center;gap:28px}
+
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .page-head{flex-direction:column;align-items:flex-start;gap:12px;padding-top:24px}
+    .page-head h1{font-size:23px}
+    .section-head{flex-wrap:wrap}
+    .tabs{gap:18px}
+    .pager .right{padding-right:0}
+    footer .wrap{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#2fa8c7" d="M18.6 10.2a5.1 5.1 0 0 0-9.7-1.4A4.3 4.3 0 0 0 5 13a4.2 4.2 0 0 0 4.3 4.2h9.1a3.6 3.6 0 0 0 .2-7z"/>
+      </svg>
+      <span>SmartIES</span>
+    </a>
+    <div class="topbar-actions">
+      <button type="button" aria-label="Pesquisar">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      </button>
+      <button type="button" aria-label="Traduzir">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v2h11.17A16.9 16.9 0 0 1 9 11.35 16.9 16.9 0 0 1 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+      </button>
+      <button type="button" class="avatar" aria-label="Conta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="page-head">
+      <h1>Gestão de processos</h1>
+      <a class="search-link" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        Pesquisar processos
+      </a>
+    </div>
+
+    <section class="docs">
+      <button class="docs-toggle" type="button" aria-expanded="false">
+        <span class="label">Documentos disponíveis</span>
+        <span class="badge">2</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      </button>
+    </section>
+
+    <nav class="tabs" aria-label="Secções de processos">
+      <a class="tab is-active" href="#">Os meus processos</a>
+      <a class="tab" href="#">Área de trabalho</a>
+      <a class="tab" href="#">A observar</a>
+      <a class="tab" href="#">Favoritos</a>
+    </nav>
+
+    <div class="section-head">
+      <h2>Os meus processos</h2>
+      <button class="btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
+        Novo formulário
+      </button>
+    </div>
+
+    <div class="subtabs">
+      <a class="subtab is-active" href="#">Formulários</a>
+      <a class="subtab" href="#">Fluxos</a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Data de submissão</th>
+            <th scope="col">Remetente</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Tipo de formulário</th>
+            <th scope="col">Evolução de fluxo</th>
+            <th scope="col">Palavras-chave</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Certificado de Aproveitamento: pedido ainda em espera.
+               Para voltar a mostrar "Concluído", trocar class="status pending" por class="status done"
+               e o texto "Em espera" por "Concluído". -->
+          <tr>
+            <td class="date">20.11.2025 às 15:51</td>
+            <td>
+              <span class="sender">
+                <span class="person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+                <span class="name">André Duarte Maia</span>
+              </span>
+            </td>
+            <td><span class="status pending"><span class="dot"></span>Em espera</span></td>
+            <td class="type">Certificado de Aproveitamento</td>
+            <td class="trim">Sem fluxo associado</td>
+            <td class="trim">Português (Portugal)</td>
+            <td class="actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></td>
+          </tr>
+          <tr>
+            <td class="date">04.09.2025 às 18:13</td>
+            <td>
+              <span class="sender">
+                <span class="person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+                <span class="name">André Duarte Maia</span>
+              </span>
+            </td>
+            <td><span class="status done"><span class="dot"></span>Concluído</span></td>
+            <td class="type">Declaração de Matrícula</td>
+            <td class="trim">Sem fluxo associado</td>
+            <td class="trim">Licenciatura Bolonha em Engenharia Naval e Oceânica - LEA</td>
+            <td class="actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></td>
+          </tr>
+          <tr>
+            <td class="date">03.09.2025 às 18:25</td>
+            <td>
+              <span class="sender">
+                <span class="person"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+                <span class="name">André Duarte Maia</span>
+              </span>
+            </td>
+            <td><span class="status done"><span class="dot"></span>Concluído</span></td>
+            <td class="type">Declaração de Matrícula para Passe Sub23</td>
+            <td class="trim">Sem fluxo associado</td>
+            <td class="trim">Licenciatura Bolonha em Engenharia Naval e Oceânica - LEA</td>
+            <td class="actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <div class="left">
+        <span>Linhas por página</span>
+        <select aria-label="Linhas por página">
+          <option selected>10</option>
+          <option>25</option>
+          <option>50</option>
+        </select>
+      </div>
+      <div class="right">
+        <span class="count">1</span>
+        <span>de 1 página</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="#8b96a2" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="left">
+      <span>Powered by FenixEdu™</span>
+      <a href="#">Ajuda e Recursos</a>
+    </div>
+    <span>2026 © Instituto Superior Técnico, Universidade de Lisboa</span>
+  </div>
+</footer>
+
+</body>
+</html>
